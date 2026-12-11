@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ma’lumotlarni o‘chirish — Ilhomlandim.ai</title>
+    <meta name="description" content="Ilhomlandim.ai’dagi ma’lumotlaringizni qanday o‘chirish mumkin — Instagram, Facebook va Telegram foydalanuvchilari uchun yo‘riqnoma." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('ilhomlandim.theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/legal.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Asosiy qismga o‘tish</a>
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="nav" data-nav>
+      <a class="brand" href="/" aria-label="Ilhomlandim.ai — bosh sahifa">
+        <img src="/favicon.svg" width="30" height="30" alt="" />
+        <span>Ilhomlandim<b>.ai</b></span>
+      </a>
+      <nav class="nav__links" aria-label="Huquqiy">
+        <a href="/privacy.html">Maxfiylik</a>
+        <a href="/data-deletion.html">Ma’lumotlarni o‘chirish</a>
+      </nav>
+      <div class="nav__end">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Mavzuni almashtirish">
+          <span class="i-sun"><i data-icon="sun"></i></span><span class="i-moon"><i data-icon="moon"></i></span>
+        </button>
+        <a class="btn btn--primary btn--sm" href="/">Bosh sahifa</a>
+      </div>
+    </header>
+
+    <main id="main" class="legal">
+      <div class="legal__head">
+        <a class="back" href="/"><i data-icon="arrow" data-size="16"></i> Bosh sahifa</a>
+        <h1>Ma’lumotlarni <span class="grad">o‘chirish</span></h1>
+        <div class="legal__meta"><span>Yangilangan: 11-dekabr, 2026</span><span>30 kun ichida bajariladi</span></div>
+        <nav class="lang-switch" aria-label="Til"><a href="#uz" hreflang="uz">O‘zbekcha</a><a href="#en" hreflang="en">English</a></nav>
+      </div>
+
+      <article class="doc" id="uz" lang="uz">
+        <h2>Ma’lumotlaringizni o‘chirish yo‘llari</h2>
+        <p>Ilhomlandim.ai bilan Instagram, Facebook yoki Telegram orqali yozishgan bo‘lsangiz, biz haqimizdagi barcha ma’lumotlarni (xabarlar, profil ma’lumotlari, yordamchi xotirasidagi faktlar) o‘chirishni so‘rashingiz mumkin.</p>
+        <div class="callout"><i data-icon="shield" data-size="20"></i><p>So‘rov kelgach, 30 kun ichida ma’lumotlaringiz bizning tizimlarimizdan va xotira bazasidan butunlay o‘chiriladi. Bajarilgach, sizga tasdiq yuboramiz.</p></div>
+
+        <h3>1-usul: so‘rov shakli</h3>
+        <form class="form" data-deletion-form data-email="privacy@ilhomlandim.app" novalidate>
+          <div class="field">
+            <label for="handle">Instagram / Telegram username yoki Facebook ismingiz</label>
+            <input id="handle" name="handle" autocomplete="username" placeholder="@username" required />
+          </div>
+          <div class="field">
+            <label for="channel">Qaysi kanal orqali yozishgansiz?</label>
+            <select id="channel" name="channel">
+              <option>Instagram</option>
+              <option>Facebook</option>
+              <option>Telegram</option>
+              <option>Boshqa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="note">Izoh (ixtiyoriy)</label>
+            <textarea id="note" name="note" rows="3" placeholder="Masalan: faqat xabarlarni o‘chiring"></textarea>
+            <small>“Yuborish” tugmasi tayyor xat ochadi — uni o‘zingiz yuborasiz. Sayt hech narsani saqlamaydi.</small>
+          </div>
+          <button class="btn btn--primary" type="submit"><i data-icon="trash" data-size="18"></i> So‘rov yuborish</button>
+          <div class="code" data-code role="status" aria-live="polite"></div>
+        </form>
+
+        <h3>2-usul: elektron pochta yoki Direct</h3>
+        <p><a href="mailto:privacy@ilhomlandim.app?subject=Ma%27lumotlarni%20o%27chirish">privacy@ilhomlandim.app</a> manziliga yoki Instagram’dagi @ilhomlandim akkauntiga “Ma’lumotlarimni o‘chiring” deb yozing.</p>
+
+        <h3>3-usul: Facebook / Instagram sozlamalari</h3>
+        <ol>
+          <li>Facebook’da: <strong>Sozlamalar va maxfiylik → Sozlamalar → Ilovalar va saytlar</strong>; Instagram’da: <strong>Sozlamalar → Veb-saytga ruxsatlar → Ilovalar va saytlar</strong>.</li>
+          <li>Ro‘yxatdan <strong>Ilhomlandim Shafaq</strong> ilovasini toping.</li>
+          <li><strong>O‘chirish</strong> tugmasini bosing. Ilova ruxsatlari bekor qilinadi, biz esa sizga tegishli ma’lumotlarni o‘chiramiz.</li>
+        </ol>
+      </article>
+
+      <article class="doc" id="en" lang="en">
+        <h2>Data Deletion Instructions (English)</h2>
+        <p>If you interacted with Ilhomlandim.ai through Instagram, Facebook or Telegram, you can ask us to delete all data we hold about you (messages, profile data, assistant memory). We complete requests within <strong>30 days</strong> and send a confirmation.</p>
+        <ol>
+          <li><strong>Request form:</strong> use the form above. It opens a pre-filled email with a request code; nothing is stored by this website.</li>
+          <li><strong>Email or DM:</strong> write to <a href="mailto:privacy@ilhomlandim.app?subject=Data%20deletion%20request">privacy@ilhomlandim.app</a> or send “Delete my data” to @ilhomlandim on Instagram.</li>
+          <li><strong>Remove the app:</strong> Facebook → Settings &amp; privacy → Settings → Apps and websites (Instagram → Settings → Website permissions → Apps and websites), select <strong>Ilhomlandim Shafaq</strong> and choose <strong>Remove</strong>. We will then delete the data associated with your account.</li>
+        </ol>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__brand"><img src="/favicon.svg" width="26" height="26" alt="" /><span>Ilhomlandim<b>.ai</b></span></div>
+      <nav aria-label="Huquqiy"><a href="/privacy.html">Maxfiylik siyosati</a><a href="/data-deletion.html">Ma’lumotlarni o‘chirish</a></nav>
+      <p class="muted">© <span data-year>2026</span> Ilhomlandim.ai · Toshkent</p>
+    </footer>
+  </body>
+</html>
