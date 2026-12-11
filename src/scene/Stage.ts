@@ -2,28 +2,20 @@ import {
   NeutralToneMapping,
   DirectionalLight,
   HemisphereLight,
-  IcosahedronGeometry,
-  Mesh,
-  MeshPhysicalMaterial,
   PerspectiveCamera,
   PMREMGenerator,
   Ray,
   Scene,
   Sphere,
-  SphereGeometry,
   SRGBColorSpace,
-  TorusGeometry,
-  CapsuleGeometry,
   Vector2,
   Vector3,
   WebGLRenderer,
-  type BufferGeometry,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Bursts, Snow } from './effects';
 import type { Look } from '../look';
-import type { Slot } from './catalog';
+import { SLOTS } from './catalog';
 import { PALETTES } from './palettes';
 import { Shafaq, type Action } from './Shafaq';
 import { radialTexture } from './textures';
@@ -58,13 +50,6 @@ const CAM_Z = 12;
 const CHAR_H = 3.45;
 const CHAR_CENTER_Y = 0.22;
 
-interface Floater {
-  mesh: Mesh;
-  base: Vector3;
-  depth: number;
-  spin: Vector3;
-  phase: number;
-}
 
 const damp = (a: number, b: number, l: number, dt: number) => a + (b - a) * (1 - Math.exp(-l * dt));
 
@@ -107,7 +92,7 @@ export function createStage(opts: StageOptions): StageApi {
   scene.add(bursts.points);
 
   const shafaq = new Shafaq({
-    shells: lowEnd ? 22 : 34,
+    shells: lowEnd ? 24 : 40,
     onBurst: (local, kind) => {
       const world = shafaq.root.localToWorld(local.clone());
       const pal = PALETTES[shafaq.palette];
@@ -116,45 +101,8 @@ export function createStage(opts: StageOptions): StageApi {
     },
   });
   scene.add(shafaq.root);
-  (window as unknown as { __shafaq: Shafaq; __r: WebGLRenderer }).__shafaq = shafaq;
-  (window as unknown as { __r: WebGLRenderer }).__r = renderer;
-
-  // ---------------------------------------------------------------- suzuvchi 3D shakllar
-  const floaters: Floater[] = [];
-  if (!opts.poster) {
-    const iri = (color: string) =>
-      new MeshPhysicalMaterial({
-        color,
-        roughness: 0.18,
-        metalness: 0.05,
-        clearcoat: 1,
-        clearcoatRoughness: 0.08,
-        iridescence: 0.9,
-        iridescenceIOR: 1.6,
-        iridescenceThicknessMinimum: 180,
-        iridescenceThicknessMaximum: 620,
-      });
-    const shapes: [BufferGeometry, string, [number, number, number], number][] = [
-      [new TorusGeometry(0.5, 0.2, 32, 72), '#F7B3CF', [-9.2, 3.6, -10], 1],
-      [new SphereGeometry(0.5, 48, 32), '#8FC3FF', [8.6, -3.4, -8], 1],
-      [new RoundedBoxGeometry(0.7, 0.7, 0.7, 5, 0.2), '#C9B8FF', [-8.4, -4.4, -9], 1],
-      [new CapsuleGeometry(0.2, 0.6, 10, 24), '#FFC9A8', [7.8, 4.2, -7], 1],
-      [new IcosahedronGeometry(0.34, 0), '#9FE6D6', [3.4, -6.2, -12], 1],
-      [new SphereGeometry(0.2, 32, 24), '#FF9DB8', [2.6, -4.6, -6], 1],
-    ];
-    shapes.forEach(([geo, color, p], i) => {
-      const mesh = new Mesh(geo, iri(color));
-      mesh.position.set(...p);
-      scene.add(mesh);
-      floaters.push({
-        mesh,
-        base: new Vector3(...p),
-        depth: 0.25 + (-p[2] / 12) * 0.6,
-        spin: new Vector3(0.2 + i * 0.05, 0.3 - i * 0.03, 0.1),
-        phase: i * 1.7,
-      });
-    });
-  }
+  // plakat/video skriptlari animatsiya vaqtini o'qiy olishi uchun (faqat plakat rejimida)
+  if (opts.poster) (window as unknown as { __shafaq: Shafaq }).__shafaq = shafaq;
 
   const snow = opts.snow && !opts.reducedMotion && !opts.poster ? new Snow(lowEnd ? 160 : 280, radialTexture()) : null;
   if (snow) scene.add(snow.points);
@@ -162,7 +110,7 @@ export function createStage(opts: StageOptions): StageApi {
   // ---------------------------------------------------------------- holat
   let look: Look = { ...opts.look };
   shafaq.applyPalette(look.palette, true);
-  (['head', 'face', 'neck'] as Slot[]).forEach((s) => shafaq.setOutfit(s, look[s], true));
+  SLOTS.forEach((s) => shafaq.setOutfit(s, look[s], true));
 
   const pointer = new Vector2(innerWidth * 0.5, innerHeight * 0.4);
   let pointerActive = false;
@@ -188,12 +136,8 @@ export function createStage(opts: StageOptions): StageApi {
     rim.color.set(dark ? '#9CC8FF' : '#FFC1D6');
     rim.intensity = dark ? 2.4 : 1.2;
     renderer.toneMappingExposure = dark ? 1.1 : 1.02;
-    shafaq.setLighting(dark ? 0.42 : 0.52, dark ? 0.6 : 0.3, dark ? 0.55 : 0.74);
+    shafaq.setLighting(dark ? 0.44 : 0.5, dark ? 0.5 : 0.22, dark ? 0.72 : 0.84);
     snow?.setColor(dark ? '#FFFFFF' : '#8FB4E8', dark ? 0.85 : 0.55);
-    for (const f of floaters) {
-      const m = f.mesh.material as MeshPhysicalMaterial;
-      m.envMapIntensity = dark ? 0.9 : 1.2;
-    }
   }
   setTheme(opts.theme);
 
@@ -318,20 +262,6 @@ export function createStage(opts: StageOptions): StageApi {
     bursts.update(dt);
     snow?.update(dt, t, scrollVel);
 
-    const px = pointerActive ? (pointer.x / width - 0.5) : 0;
-    const py = pointerActive ? (pointer.y / height - 0.5) : 0;
-    const scrollWorld = (scrollY / Math.max(height, 1)) * 1.6;
-    for (const f of floaters) {
-      const m = f.mesh;
-      // shakllar faqat hero uchun: aylantirganda yuqoriga suzib chiqib ketadi
-      const y = f.base.y + Math.sin(t * 0.5 + f.phase) * 0.25 + scrollWorld * (2.2 + f.depth * 3);
-      m.position.set(f.base.x - px * 0.6 * f.depth + Math.cos(t * 0.3 + f.phase) * 0.15, y + py * 0.4 * f.depth, f.base.z);
-      if (!opts.reducedMotion) {
-        m.rotation.x += f.spin.x * dt;
-        m.rotation.y += f.spin.y * dt;
-      }
-    }
-
     renderer.render(scene, camera);
   }
   renderer.setAnimationLoop(frame);
@@ -356,7 +286,7 @@ export function createStage(opts: StageOptions): StageApi {
   return {
     setLook(next) {
       if (next.palette !== look.palette) shafaq.applyPalette(next.palette);
-      for (const s of ['head', 'face', 'neck'] as Slot[]) if (next[s] !== look[s]) shafaq.setOutfit(s, next[s]);
+      for (const s of SLOTS) if (next[s] !== look[s]) shafaq.setOutfit(s, next[s]);
       look = { ...next };
     },
     setTheme,

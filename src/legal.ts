@@ -2,7 +2,7 @@ import './styles/base.css';
 import './styles/legal.css';
 import { hydrateIcons } from './icons';
 import { bindThemeToggle } from './theme';
-import { navState } from './ui/effects';
+import { navState } from './ui/nav';
 
 hydrateIcons();
 bindThemeToggle(() => undefined);

@@ -35,4 +35,31 @@ export const OUTFIT_ICONS: Readonly<Record<OutfitId, string>> = {
   bowtie: S(
     '<path d="M32 32 12 20v24z" fill="#3a8dde"/><path d="M32 32 52 20v24z" fill="#3a8dde"/><circle cx="32" cy="32" r="5" fill="#2c74bf"/>',
   ),
+  beanie: S(
+    '<path d="M14 40c0-12 8-22 18-22s18 10 18 22z" fill="#e07a4f"/><rect x="12" y="38" width="40" height="10" rx="4" fill="#c9643b"/><circle cx="32" cy="15" r="6" fill="#fff4e6"/><path d="M22 24v14M28 20v18M36 20v18M42 24v14" stroke="#c9643b" stroke-width="2"/>',
+  ),
+  bucket: S(
+    '<path d="M20 38l2-14c1-4 19-4 20 0l2 14z" fill="#cdbb9c"/><path d="M8 44c6-6 42-6 48 0-6 3-42 3-48 0z" fill="#b9a585"/><rect x="21" y="33" width="22" height="4" fill="#2b2a33"/>',
+  ),
+  visor: S(
+    '<rect x="8" y="24" width="48" height="18" rx="9" fill="#f4f1ec" stroke="#d8d2c8" stroke-width="1.5"/><rect x="12" y="27" width="40" height="12" rx="6" fill="url(#vg)"/><defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#ff7aa2"/><stop offset=".5" stop-color="#b8a6ff"/><stop offset="1" stop-color="#5aa9ff"/></linearGradient></defs>',
+  ),
+  chain: S(
+    '<path d="M12 18c2 16 10 24 20 24s18-8 20-24" fill="none" stroke="#ffc44d" stroke-width="4" stroke-dasharray="4 2"/><circle cx="32" cy="46" r="7" fill="#ffc44d"/><circle cx="32" cy="46" r="2.5" fill="#ff4d7e"/>',
+  ),
+  sneakers: S(
+    '<path d="M8 40c0-8 6-14 14-14 6 0 8 6 16 8l14 3c4 1 6 3 6 6v3H8z" fill="#fbfaf7" stroke="#d9dee6" stroke-width="2"/><rect x="8" y="45" width="48" height="6" rx="3" fill="#e9edf3"/><path d="M24 30l4 4M28 28l4 4" stroke="#8fc3ff" stroke-width="2.5" stroke-linecap="round"/>',
+  ),
+  retro: S(
+    '<path d="M8 40c0-8 6-14 14-14 6 0 8 6 16 8l14 3c4 1 6 3 6 6v3H8z" fill="#e23b54"/><rect x="8" y="45" width="48" height="6" rx="3" fill="#f3e9d8"/><path d="M14 38c10 0 24-2 36 2" stroke="#1f1b2e" stroke-width="3" fill="none"/>',
+  ),
+  boots: S(
+    '<path d="M18 12h18v24l14 4c4 1 6 4 6 7v3H12V20c0-4 2-8 6-8z" fill="#8a5a3c"/><rect x="16" y="10" width="22" height="8" rx="4" fill="#fff6ea"/><rect x="12" y="48" width="44" height="6" rx="3" fill="#2a221e"/>',
+  ),
+  backpack: S(
+    '<rect x="14" y="14" width="36" height="40" rx="12" fill="#5aa9ff"/><rect x="20" y="34" width="24" height="14" rx="5" fill="#3a8dde"/><path d="M24 14c0-6 16-6 16 0" stroke="#2c74bf" stroke-width="4" fill="none"/>',
+  ),
+  wings: S(
+    '<path d="M30 30C22 16 10 12 4 14c4 4 2 6 6 8-3 2 0 5 4 6-2 3 4 5 8 4 4 2 6 0 8-2z" fill="#fff" stroke="#e7d6f5" stroke-width="1.5"/><path d="M34 30c8-14 20-18 26-16-4 4-2 6-6 8 3 2 0 5-4 6 2 3-4 5-8 4-4 2-6 0-8-2z" fill="#fff" stroke="#e7d6f5" stroke-width="1.5"/>',
+  ),
 };

@@ -14,7 +14,7 @@ export function applyTheme(t: Theme, persist = true): void {
     }
   }
   for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-    m.content = t === 'dark' ? '#0B0C1A' : '#F7F2E9';
+    m.content = t === 'dark' ? '#0B0C1A' : '#FAF6EF';
   }
 }
 

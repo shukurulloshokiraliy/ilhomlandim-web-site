@@ -1,4 +1,14 @@
 import {
+  CanvasTexture,
+  Euler,
+  Color,
+  ExtrudeGeometry,
+  InstancedMesh,
+  Matrix4,
+  Quaternion,
+  Shape,
+  SRGBColorSpace,
+  Vector3,
   CylinderGeometry,
   DoubleSide,
   Group,
@@ -13,6 +23,7 @@ import {
   CapsuleGeometry,
   type Object3D,
 } from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { doppiTexture, stripeTexture } from './textures';
 
 import { OUTFIT_BY_ID, type OutfitId } from './catalog';
@@ -79,10 +90,10 @@ function doppi(): Object3D {
   const map = doppiTexture();
   const side = new MeshPhysicalMaterial({ map, roughness: 0.75, sheen: 0.6, sheenColor: '#ffffff', sheenRoughness: 0.5 });
   const top = velvet('#16131B', '#6B6380');
-  const body = squircle(new CylinderGeometry(0.72, 0.84, 0.46, 96, 1, false));
+  const body = squircle(new CylinderGeometry(0.76, 0.9, 0.38, 96, 1, false));
   const m = new Mesh(body, [side, top, top]);
   g.add(m);
-  g.position.set(0, 0.84, -0.04);
+  g.position.set(0, 0.7, -0.04);
   g.rotation.set(-0.14, 0.3, 0.06);
   return g;
 }
@@ -114,25 +125,6 @@ function crown(): Object3D {
   g.scale.setScalar(1.3);
   g.position.set(0, 0.98, 0);
   g.rotation.set(-0.06, 0.6, 0.12);
-  return g;
-}
-
-function cap(): Object3D {
-  const g = new Group();
-  const blue = velvet('#3A8DDE', '#B8DBFF');
-  const dome = new Mesh(new SphereGeometry(0.66, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), blue);
-  dome.scale.set(1, 0.72, 1);
-  g.add(dome);
-  const brim = new Mesh(new CylinderGeometry(0.52, 0.52, 0.035, 48, 1, false, -Math.PI / 2, Math.PI), blue);
-  brim.scale.set(1, 1, 1.15);
-  brim.position.set(0, 0.0, 0.36);
-  brim.rotation.x = 0.12;
-  g.add(brim);
-  const btn = new Mesh(new SphereGeometry(0.06, 16, 12), velvet('#F0627A'));
-  btn.position.y = 0.47;
-  g.add(btn);
-  g.position.set(0, 0.86, 0);
-  g.rotation.set(-0.12, 0, 0.08);
   return g;
 }
 
@@ -212,29 +204,6 @@ function glassesBase(frameColor: string, lensColor: string, lensOpacity: number)
 const glasses = () => glassesBase('#2A2340', '#BFE3FF', 0.18);
 const shades = () => glassesBase('#FF5C8A', '#2B1230', 0.82);
 
-function scarf(): Object3D {
-  const g = new Group();
-  const map = stripeTexture('#E23B54', '#FFF4E8', 10);
-  map.repeat.set(6, 1);
-  const knit = new MeshPhysicalMaterial({ map, roughness: 0.9, sheen: 0.8, sheenColor: '#ffffff', sheenRoughness: 0.6 });
-  const ring = new Mesh(new TorusGeometry(0.84, 0.17, 24, 72), knit);
-  ring.rotation.x = Math.PI / 2;
-  ring.scale.set(1, 1, 0.8);
-  g.add(ring);
-  const tailMap = map.clone();
-  tailMap.repeat.set(1, 1);
-  tailMap.needsUpdate = true;
-  const tail = new Mesh(new CapsuleGeometry(0.12, 0.2, 6, 16), new MeshPhysicalMaterial({ map: tailMap, roughness: 0.9, sheen: 0.8, sheenColor: '#ffffff' }));
-  tail.scale.set(1.3, 1, 0.5);
-  tail.position.set(-0.4, -0.24, 0.98);
-  tail.rotation.z = -0.45;
-  tail.rotation.x = -0.35;
-  g.add(tail);
-  g.position.y = -0.46;
-  g.rotation.x = -0.12;
-  return g;
-}
-
 function bowtie(): Object3D {
   const g = new Group();
   const m = gloss('#3A8DDE', 0.35);
@@ -251,17 +220,278 @@ function bowtie(): Object3D {
   return g;
 }
 
+
+function cap(): Object3D {
+  const g = new Group();
+  const blue = velvet('#3A8DDE', '#B8DBFF');
+  const dome = new Mesh(new SphereGeometry(0.8, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), blue);
+  dome.scale.set(1, 0.72, 1);
+  g.add(dome);
+  // soyabon: yassilangan ellipsoid, oldinga chiqib turadi
+  const brim = new Mesh(new SphereGeometry(0.62, 40, 16), gloss('#2C74BF', 0.5));
+  brim.scale.set(0.9, 0.05, 0.9);
+  brim.position.set(0, 0.03, 0.6);
+  brim.rotation.x = 0.12;
+  g.add(brim);
+  const btn = new Mesh(new SphereGeometry(0.06, 16, 12), velvet('#F0627A'));
+  btn.position.y = 0.58;
+  g.add(btn);
+  g.position.set(0, 0.6, 0.02);
+  g.rotation.set(-0.16, 0, 0.06);
+  return g;
+}
+
+function knit(a: string, b: string): MeshPhysicalMaterial {
+  const map = stripeTexture(a, b, 24);
+  map.repeat.set(3, 1);
+  return new MeshPhysicalMaterial({ map, roughness: 0.95, sheen: 1, sheenColor: '#ffffff', sheenRoughness: 0.6 });
+}
+
+function beanie(): Object3D {
+  const g = new Group();
+  const mat = knit('#E07A4F', '#D26B42');
+  const dome = new Mesh(new SphereGeometry(0.76, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), mat);
+  dome.scale.set(1, 0.86, 1);
+  g.add(dome);
+  const cuff = new Mesh(new CylinderGeometry(0.79, 0.8, 0.24, 64, 1, true), knit('#C9643B', '#B95A34'));
+  cuff.position.y = 0.06;
+  g.add(cuff);
+  const pom = new Mesh(new SphereGeometry(0.17, 24, 16), velvet('#FFF4E6'));
+  pom.position.y = 0.68;
+  g.add(pom);
+  g.position.set(0, 0.72, 0);
+  g.rotation.set(-0.12, 0, -0.08);
+  return g;
+}
+
+function bucket(): Object3D {
+  const g = new Group();
+  const pts = [
+    new Vector2(0.95, -0.17),
+    new Vector2(0.78, -0.08),
+    new Vector2(0.6, 0.0),
+    new Vector2(0.56, 0.2),
+    new Vector2(0.5, 0.36),
+    new Vector2(0.3, 0.42),
+    new Vector2(0.001, 0.43),
+  ];
+  const geo = new LatheGeometry(pts, 64);
+  const mat = new MeshPhysicalMaterial({ color: '#CDBB9C', roughness: 0.9, sheen: 0.7, sheenColor: '#fff6e0', side: DoubleSide });
+  g.add(new Mesh(geo, mat));
+  const band = new Mesh(new CylinderGeometry(0.585, 0.6, 0.09, 64, 1, true), new MeshPhysicalMaterial({ color: '#2B2A33', roughness: 0.6, side: DoubleSide }));
+  band.position.y = 0.06;
+  g.add(band);
+  g.position.set(0, 0.78, 0);
+  g.rotation.set(-0.08, 0, 0.1);
+  return g;
+}
+
+function visor(): Object3D {
+  const g = new Group();
+  const shell = new Mesh(new RoundedBoxGeometry(1.0, 0.36, 0.3, 6, 0.14), gloss('#F4F1EC', 0.35));
+  g.add(shell);
+  // old tomondagi shisha panel: gradient bilan yonib turadi
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 64;
+  const ctx = c.getContext('2d')!;
+  const gr = ctx.createLinearGradient(0, 0, 256, 0);
+  gr.addColorStop(0, '#FF7AA2');
+  gr.addColorStop(0.5, '#B8A6FF');
+  gr.addColorStop(1, '#5AA9FF');
+  ctx.fillStyle = gr;
+  ctx.fillRect(0, 0, 256, 64);
+  const tex = new CanvasTexture(c);
+  tex.colorSpace = SRGBColorSpace;
+  const glass = new Mesh(
+    new RoundedBoxGeometry(0.9, 0.26, 0.06, 4, 0.03),
+    new MeshPhysicalMaterial({ color: '#111018', roughness: 0.05, clearcoat: 1, emissive: new Color('#ffffff'), emissiveMap: tex, emissiveIntensity: 0.9 }),
+  );
+  glass.position.z = 0.14;
+  g.add(glass);
+  const strap = new Mesh(new TorusGeometry(0.98, 0.045, 10, 64), velvet('#2A2733'));
+  strap.rotation.x = Math.PI / 2;
+  strap.position.z = -0.95;
+  g.add(strap);
+  g.position.set(0, 0.11, 0.97);
+  return g;
+}
+
+function scarf(): Object3D {
+  const g = new Group();
+  const map = stripeTexture('#E23B54', '#FFF4E8', 10);
+  map.repeat.set(6, 1);
+  const knitMat = new MeshPhysicalMaterial({ map, roughness: 0.9, sheen: 0.8, sheenColor: '#ffffff', sheenRoughness: 0.6 });
+  const ring = new Mesh(new TorusGeometry(0.88, 0.16, 24, 72), knitMat);
+  ring.rotation.x = Math.PI / 2;
+  ring.scale.set(1, 1, 0.8);
+  g.add(ring);
+  const knot = new Mesh(new SphereGeometry(0.14, 24, 16), knitMat);
+  knot.position.set(-0.36, -0.02, 0.78);
+  g.add(knot);
+  const tailMap = map.clone();
+  tailMap.repeat.set(1, 1);
+  tailMap.needsUpdate = true;
+  const tailMat = new MeshPhysicalMaterial({ map: tailMap, roughness: 0.9, sheen: 0.8, sheenColor: '#ffffff' });
+  for (const [dx, rz] of [
+    [-0.08, 0.12],
+    [0.06, -0.18],
+  ] as const) {
+    const tail = new Mesh(new RoundedBoxGeometry(0.2, 0.42, 0.06, 3, 0.03), tailMat);
+    tail.position.set(-0.36 + dx, -0.26, 0.8);
+    tail.rotation.set(-0.3, 0, rz);
+    g.add(tail);
+  }
+  g.position.y = -0.6;
+  g.rotation.x = -0.1;
+  return g;
+}
+
+function chain(): Object3D {
+  const g = new Group();
+  const gold = new MeshStandardMaterial({ color: '#FFC44D', metalness: 1, roughness: 0.2 });
+  const n = 52;
+  const links = new InstancedMesh(new TorusGeometry(0.058, 0.02, 8, 16), gold, n);
+  const m = new Matrix4();
+  const q = new Quaternion();
+  const e = new Vector3();
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const pos = new Vector3(Math.sin(a) * 1.08, 0, Math.cos(a) * 1.04);
+    // har bir halqa zanjir yo'nalishida cho'zilgan, qo'shnisi 90° burilgan
+    q.setFromEuler(new Euler(i % 2 ? Math.PI / 2 : 0, a, 0, 'YXZ'));
+    m.compose(pos, q, e.set(1.45, 1, 1));
+    links.setMatrixAt(i, m);
+  }
+  g.add(links);
+  const pendant = new Mesh(new CylinderGeometry(0.11, 0.11, 0.03, 32), gold);
+  pendant.rotation.x = Math.PI / 2;
+  pendant.position.set(0, -0.15, 1.07);
+  g.add(pendant);
+  const gem = new Mesh(new SphereGeometry(0.045, 16, 12), gloss('#FF4D7E', 0.08));
+  gem.position.set(0, -0.15, 1.1);
+  g.add(gem);
+  g.position.y = -0.56;
+  g.rotation.x = -0.2;
+  return g;
+}
+
+function shoe(kind: 'sneakers' | 'retro' | 'boots', side: number): Group {
+  const g = new Group();
+  const palette = {
+    sneakers: { upper: '#FBFAF7', band: '#D9DEE6', sole: '#FFFFFF', accent: '#8FC3FF' },
+    retro: { upper: '#E23B54', band: '#1F1B2E', sole: '#F3E9D8', accent: '#FFFFFF' },
+    boots: { upper: '#8A5A3C', band: '#FFF6EA', sole: '#2A221E', accent: '#C9A27E' },
+  }[kind];
+  const sole = new Mesh(new RoundedBoxGeometry(0.44, 0.11, 0.74, 4, 0.05), gloss(palette.sole, 0.55));
+  sole.position.y = -0.08;
+  g.add(sole);
+  const tall = kind === 'boots';
+  const upper = new Mesh(new SphereGeometry(0.25, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2), velvet(palette.upper));
+  upper.scale.set(0.84, tall ? 1.25 : 0.78, 1.38);
+  upper.position.y = -0.04;
+  g.add(upper);
+  const band = new Mesh(new TorusGeometry(0.205, 0.03, 10, 40), tall ? velvet(palette.band) : gloss(palette.band, 0.4));
+  band.rotation.x = Math.PI / 2;
+  band.scale.set(1, 1.36, 1);
+  band.position.y = tall ? 0.2 : -0.01;
+  g.add(band);
+  if (!tall) {
+    for (let i = 0; i < 3; i++) {
+      const lace = new Mesh(new CapsuleGeometry(0.014, 0.14, 4, 8), gloss(palette.accent, 0.3));
+      lace.rotation.z = Math.PI / 2;
+      lace.position.set(0, 0.13 - i * 0.025, 0.06 + i * 0.08);
+      lace.rotation.x = 0.5;
+      g.add(lace);
+    }
+    const heel = new Mesh(new RoundedBoxGeometry(0.12, 0.12, 0.04, 2, 0.02), gloss(palette.accent, 0.3));
+    heel.position.set(0, 0.08, -0.32);
+    g.add(heel);
+  }
+  g.position.set(side * 0.38, -1.03, 0.26);
+  return g;
+}
+
+const footwear = (kind: 'sneakers' | 'retro' | 'boots') => () => {
+  const g = new Group();
+  g.add(shoe(kind, -1), shoe(kind, 1));
+  g.userData.hidesFeet = true;
+  return g;
+};
+
+function backpack(): Object3D {
+  const g = new Group();
+  const main = velvet('#5AA9FF', '#D6EBFF');
+  const bag = new Mesh(new RoundedBoxGeometry(1.4, 1.35, 0.5, 6, 0.22), main);
+  bag.position.set(0, 0.05, -0.92);
+  g.add(bag);
+  const pocket = new Mesh(new RoundedBoxGeometry(0.8, 0.5, 0.18, 4, 0.08), velvet('#3A8DDE'));
+  pocket.position.set(0, -0.25, -1.2);
+  g.add(pocket);
+  for (const s of [-1, 1]) {
+    const strap = new Mesh(new CapsuleGeometry(0.05, 0.5, 6, 12), velvet('#2C74BF'));
+    strap.scale.set(1.6, 1, 0.6);
+    strap.position.set(s * 0.56, -0.42, 0.94);
+    strap.rotation.set(-0.5, 0, s * 0.12);
+    g.add(strap);
+    const clip = new Mesh(new RoundedBoxGeometry(0.1, 0.07, 0.04, 2, 0.015), gloss('#1F1B2E', 0.3));
+    clip.position.set(s * 0.55, -0.44, 1.0);
+    clip.rotation.x = -0.5;
+    g.add(clip);
+  }
+  return g;
+}
+
+function wings(): Object3D {
+  const g = new Group();
+  const shape = new Shape();
+  shape.moveTo(0, 0);
+  shape.bezierCurveTo(0.3, 0.55, 0.9, 0.85, 1.25, 0.75);
+  shape.bezierCurveTo(1.1, 0.55, 1.2, 0.45, 1.05, 0.32);
+  shape.bezierCurveTo(1.12, 0.2, 0.95, 0.12, 0.85, 0.05);
+  shape.bezierCurveTo(0.85, -0.08, 0.6, -0.12, 0.5, -0.18);
+  shape.bezierCurveTo(0.3, -0.25, 0.1, -0.12, 0, 0);
+  const geo = new ExtrudeGeometry(shape, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 24 });
+  geo.translate(0, 0, -0.02);
+  const pearl = new MeshPhysicalMaterial({ color: '#FFFFFF', roughness: 0.25, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.5, sheen: 1, sheenColor: '#FFD6E7' });
+  const flap: Object3D[] = [];
+  for (const s of [-1, 1]) {
+    const pivot = new Group();
+    pivot.position.set(s * 0.36, -0.12, -0.78);
+    const w = new Mesh(geo, pearl);
+    w.scale.set(s, 1, 1);
+    pivot.add(w);
+    pivot.rotation.y = s * -0.85;
+    pivot.userData.side = s;
+    flap.push(pivot);
+    g.add(pivot);
+  }
+  g.userData.tick = (t: number) => {
+    for (const p of flap) p.rotation.y = (p.userData.side as number) * (-0.85 - Math.sin(t * 3) * 0.18);
+  };
+  return g;
+}
+
 const BUILDERS: Readonly<Record<OutfitId, () => Object3D>> = {
   santa,
   doppi,
-  crown,
+  beanie,
+  bucket,
   cap,
+  crown,
   headphones,
   bow,
   glasses,
   shades,
+  visor,
   scarf,
+  chain,
   bowtie,
+  sneakers: footwear('sneakers'),
+  retro: footwear('retro'),
+  boots: footwear('boots'),
+  backpack,
+  wings,
 };
 
 export function buildOutfit(id: OutfitId): Object3D {

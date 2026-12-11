@@ -1,23 +1,21 @@
 <!doctype html>
-<html lang="uz" data-theme="dark">
+<html lang="uz" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Ilhomlandim.ai — Shafaq, shaxsiy AI yordamchingiz</title>
     <meta name="description" content="Ilhomlandim.ai — o‘zbek tilida gaplashadigan, eslab qoladigan va siz uchun ishlaydigan shaxsiy AI yordamchi. Ovozli suhbat, Telegram, Instagram, eslatmalar va kompyuter boshqaruvi." />
-    <meta name="theme-color" content="#0B0C1A" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F7F2E9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#FAF6EF" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Ilhomlandim.ai — Shafaq bilan tanishing" />
     <meta property="og:description" content="Fikrlaydigan, eslab qoladigan va siz uchun ishlaydigan shaxsiy AI yordamchi." />
-    <meta property="og:image" content="/gallery/yangiyil.jpg" />
+    <meta property="og:image" content="/gallery/og.jpg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>
-      // Mavzuni birinchi chizishdan oldin qo'yamiz — "miltillash" bo'lmasin.
       (function () {
         try {
           var t = localStorage.getItem('ilhomlandim.theme');
-          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           document.documentElement.dataset.theme = t;
         } catch (e) {}
       })();
@@ -26,26 +24,28 @@
   </head>
   <body>
     <a class="skip" href="#main">Asosiy qismga o‘tish</a>
-    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="grain" aria-hidden="true"></div>
     <canvas id="stage" aria-hidden="true"></canvas>
 
     <header class="nav" data-nav>
-      <a class="brand" href="#top" aria-label="Ilhomlandim.ai — bosh sahifa">
-        <img src="/favicon.svg" width="30" height="30" alt="" />
-        <span>Ilhomlandim<b>.ai</b></span>
-      </a>
-      <nav class="nav__links" aria-label="Asosiy">
-        <a href="#imkoniyatlar">Imkoniyatlar</a>
-        <a href="#garderob">Garderob</a>
-        <a href="#qanday">Qanday ishlaydi</a>
-        <a href="#kolleksiya">Kolleksiya</a>
-      </nav>
-      <div class="nav__end">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Mavzuni almashtirish">
-          <span class="i-sun"><i data-icon="sun"></i></span><span class="i-moon"><i data-icon="moon"></i></span>
-        </button>
-        <a class="btn btn--primary btn--sm" href="#garderob">Kiyintirish</a>
+      <div class="nav__inner">
+        <a class="brand" href="/" aria-label="Ilhomlandim.ai — bosh sahifa">
+          <span class="brand__mark"><i data-lucide="sparkles"></i></span>
+          <span class="brand__word">Ilhomlandim<b>.ai</b></span>
+        </a>
+        <nav class="nav__links" aria-label="Asosiy">
+          <a href="#imkoniyatlar"><i data-lucide="layout-grid"></i>Imkoniyatlar</a>
+          <a href="#garderob"><i data-lucide="shirt"></i>Garderob</a>
+          <a href="#video"><i data-lucide="clapperboard"></i>Video</a>
+          <a href="#kolleksiya"><i data-lucide="images"></i>Kolleksiya</a>
+          <a href="/anime.html"><i data-lucide="user-round"></i>Anime 3D <span class="soon">Tez kunda</span></a>
+        </nav>
+        <div class="nav__end">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Mavzuni almashtirish">
+            <span class="i-sun"><i data-lucide="sun"></i></span><span class="i-moon"><i data-lucide="moon"></i></span>
+          </button>
+          <a class="btn btn--dark btn--sm" href="#garderob"><i data-lucide="wand-sparkles"></i>Kiyintirish</a>
+          <button class="icon-btn nav__menu" type="button" aria-label="Menyu" aria-expanded="false" data-menu><i data-lucide="menu"></i></button>
+        </div>
       </div>
     </header>
 
@@ -53,176 +53,192 @@
       <!-- ============================== HERO -->
       <section class="hero" id="top">
         <div class="hero__copy">
-          <p class="eyebrow reveal"><span class="pulse"></span> Shaxsiy AI yordamchi · beta</p>
-          <h1 class="reveal">
-            Fikrlaydi, eslab qoladi va
-            <span class="grad">siz uchun ishlaydi.</span>
-          </h1>
-          <p class="lead reveal">
-            Shafaq — Ilhomlandim.ai’ning yuragi. Siz bilan o‘zbekcha gaplashadi, eslatadi, Telegram’da qo‘ng‘iroq qiladi,
+          <p class="pill" data-anim><span class="pulse"></span> Shaxsiy AI yordamchi · beta</p>
+          <h1 data-anim>Fikrlaydi, eslab qoladi va <span class="accent">siz uchun ishlaydi.</span></h1>
+          <p class="lead" data-anim>
+            Shafaq — Ilhomlandim.ai’ning yuragi. O‘zbekcha gaplashadi, eslatadi, Telegram’da qo‘ng‘iroq qiladi,
             Instagram’ni yuritadi va muhim ishdan oldin har doim ruxsat so‘raydi.
           </p>
-          <div class="cta reveal">
-            <a class="btn btn--primary" href="#garderob">Shafaqni kiyintirish <i data-icon="arrow" data-size="18"></i></a>
-            <a class="btn btn--ghost" href="#imkoniyatlar">Nimalar qila oladi?</a>
+          <div class="cta" data-anim>
+            <a class="btn btn--primary" href="#garderob">Shafaqni kiyintirish <i data-lucide="arrow-right"></i></a>
+            <a class="btn btn--ghost" href="#video"><i data-lucide="play"></i>Videoni ko‘rish</a>
           </div>
-          <ul class="chips reveal" aria-label="Tillar va holat">
-            <li>O‘zbekcha</li>
-            <li>English</li>
-            <li>Русский</li>
-            <li class="chips__live"><span class="pulse"></span> Ovozli</li>
-          </ul>
+          <dl class="stats" data-anim>
+            <div><dt>3 til</dt><dd>o‘zbek · ingliz · rus</dd></div>
+            <div><dt>19</dt><dd>kiyim va aksessuar</dd></div>
+            <div><dt>24/7</dt><dd>eslatma va qo‘ng‘iroq</dd></div>
+          </dl>
         </div>
-        <div class="hero__stage" data-shafaq data-yaw="-0.22">
-          <img class="fallback" src="/shafaq.svg" alt="Shafaq — Ilhomlandim.ai maskoti" width="420" height="390" />
-          <span class="stage-hint">Shafaqni bosib ko‘ring</span>
+        <div class="hero__stage">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="stage-anchor" data-shafaq data-yaw="-0.2">
+            <img class="fallback" src="/shafaq.svg" alt="Shafaq — Ilhomlandim.ai maskoti" width="420" height="390" />
+          </div>
+          <span class="stage-hint"><i data-lucide="mouse-pointer-click"></i> Shafaqni bosib ko‘ring</span>
         </div>
       </section>
 
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <span>Ovozli suhbat</span><span>Telegram qo‘ng‘iroqlari</span><span>Instagram avtopilot</span><span>Ikkinchi miya</span><span>Eslatmalar</span><span>Gibrid miya</span><span>Kompyuter boshqaruvi</span><span>Ob-havo va yangiliklar</span>
-          <span>Ovozli suhbat</span><span>Telegram qo‘ng‘iroqlari</span><span>Instagram avtopilot</span><span>Ikkinchi miya</span><span>Eslatmalar</span><span>Gibrid miya</span><span>Kompyuter boshqaruvi</span><span>Ob-havo va yangiliklar</span>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span><i data-lucide="mic"></i>Ovozli suhbat</span><span><i data-lucide="phone"></i>Telegram qo‘ng‘iroqlari</span><span><i data-lucide="at-sign"></i>Instagram avtopilot</span><span><i data-lucide="database"></i>Ikkinchi miya</span><span><i data-lucide="bell"></i>Eslatmalar</span><span><i data-lucide="cpu"></i>Gibrid miya</span><span><i data-lucide="monitor"></i>Kompyuter boshqaruvi</span><span><i data-lucide="cloud-sun"></i>Ob-havo</span>
+          <span><i data-lucide="mic"></i>Ovozli suhbat</span><span><i data-lucide="phone"></i>Telegram qo‘ng‘iroqlari</span><span><i data-lucide="at-sign"></i>Instagram avtopilot</span><span><i data-lucide="database"></i>Ikkinchi miya</span><span><i data-lucide="bell"></i>Eslatmalar</span><span><i data-lucide="cpu"></i>Gibrid miya</span><span><i data-lucide="monitor"></i>Kompyuter boshqaruvi</span><span><i data-lucide="cloud-sun"></i>Ob-havo</span>
         </div>
       </div>
 
       <!-- ============================== IMKONIYATLAR -->
-      <section class="section features" id="imkoniyatlar" aria-labelledby="f-title">
-        <header class="section__head reveal">
-          <p class="eyebrow">Imkoniyatlar</p>
-          <h2 id="f-title">Bitta yordamchi. <span class="grad">Hamma ish.</span></h2>
-          <p>Shafaq chiroyli suhbatdoshgina emas. U kompyuteringiz, telefoningiz va ijtimoiy tarmoqlaringiz bilan ishlaydi.</p>
+      <section class="section" id="imkoniyatlar" aria-labelledby="f-title">
+        <header class="section__head" data-anim>
+          <p class="kicker">Imkoniyatlar</p>
+          <h2 id="f-title">Bitta yordamchi. Hamma ish.</h2>
+          <p>Shafaq kompyuteringiz, telefoningiz va ijtimoiy tarmoqlaringiz bilan birga ishlaydi.</p>
         </header>
         <div class="bento">
-          <article class="card card--wide reveal" data-tilt>
-            <span class="card__icon"><i data-icon="mic"></i></span>
+          <article class="card card--wide" data-anim>
+            <span class="card__icon"><i data-lucide="audio-lines"></i></span>
             <h3>Jonli ovozli suhbat</h3>
-            <p>Mikrofonni bosing va gapiring. Shafaq tabiiy ayol ovozida javob beradi va tilni o‘zi aniqlaydi: o‘zbek, ingliz yoki rus.</p>
-            <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p>Mikrofonni bosing va gapiring. Shafaq tabiiy ayol ovozida javob beradi va tilni o‘zi aniqlaydi.</p>
+            <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
-          <article class="card reveal" data-tilt>
-            <span class="card__icon"><i data-icon="phone"></i></span>
+          <article class="card" data-anim>
+            <span class="card__icon"><i data-lucide="phone-call"></i></span>
             <h3>Telegram qo‘ng‘iroqlari</h3>
-            <p>Belgilangan vaqtda o‘zi qo‘ng‘iroq qiladi, xabarlaringizni o‘qib beradi va ruxsatingiz bilan javob yozadi.</p>
+            <p>Belgilangan vaqtda o‘zi qo‘ng‘iroq qiladi va xabarlaringizni o‘qib beradi.</p>
           </article>
-          <article class="card reveal" data-tilt>
-            <span class="card__icon"><i data-icon="instagram"></i></span>
+          <article class="card" data-anim>
+            <span class="card__icon"><i data-lucide="at-sign"></i></span>
             <h3>Instagram avtopilot</h3>
-            <p>Direct’ga javob qoralamalarini tayyorlaydi, Reels g‘oyalarini o‘ylab topadi va video yasaydi.</p>
+            <p>Direct’ga javob qoralamalarini tayyorlaydi, Reels g‘oyalarini topadi va video yasaydi.</p>
           </article>
-          <article class="card reveal" data-tilt>
-            <span class="card__icon"><i data-icon="database"></i></span>
+          <article class="card" data-anim>
+            <span class="card__icon"><i data-lucide="brain"></i></span>
             <h3>Ikkinchi miya</h3>
-            <p>Siz haqingizdagi muhim narsalarni o‘zi eslab qoladi. Xotira sizniki: istalgan payt ko‘rasiz yoki o‘chirasiz.</p>
+            <p>Siz haqingizdagi muhim narsalarni eslab qoladi. Xotira sizniki: ko‘rasiz va o‘chirasiz.</p>
           </article>
-          <article class="card reveal" data-tilt>
-            <span class="card__icon"><i data-icon="brain"></i></span>
+          <article class="card" data-anim>
+            <span class="card__icon"><i data-lucide="cpu"></i></span>
             <h3>Gibrid miya</h3>
-            <p>Oddiy savollarga kompyuteringizdagi lokal model javob beradi. Murakkab ishlarda kuchli modelga o‘tadi.</p>
+            <p>Oddiy savollarga lokal model, murakkab ishlarga kuchli model javob beradi.</p>
           </article>
-          <article class="card reveal" data-tilt>
-            <span class="card__icon"><i data-icon="monitor"></i></span>
+          <article class="card" data-anim>
+            <span class="card__icon"><i data-lucide="monitor-smartphone"></i></span>
             <h3>Kompyuter boshqaruvi</h3>
-            <p>Ilovalarni ochadi, sayt topadi, buyruq bajaradi. Xavfli harakatlardan oldin albatta so‘raydi.</p>
+            <p>Ilovalarni ochadi, sayt topadi, buyruq bajaradi. Xavfli ishdan oldin so‘raydi.</p>
           </article>
-          <article class="card card--wide card--accent reveal" data-tilt>
-            <span class="card__icon"><i data-icon="shield"></i></span>
+          <article class="card card--wide card--note" data-anim>
+            <span class="card__icon"><i data-lucide="shield-check"></i></span>
             <h3>Har qadamda sizning ruxsatingiz</h3>
-            <p>Xabar yuborish, pul yoki fayllarga tegadigan har bir ishdan oldin Shafaq so‘raydi. Shaxsiy ma’lumotlaringiz uchinchi tomonlarga sotilmaydi.</p>
-            <a class="link" href="/privacy.html">Maxfiylik siyosati <i data-icon="arrow" data-size="16"></i></a>
+            <p>Xabar yuborish, pul yoki fayllarga tegadigan har bir ishdan oldin Shafaq so‘raydi. Ma’lumotlaringiz sotilmaydi.</p>
+            <a class="link" href="/privacy.html">Maxfiylik siyosati <i data-lucide="arrow-up-right"></i></a>
           </article>
         </div>
       </section>
 
       <!-- ============================== GARDEROB -->
       <section class="section wardrobe" id="garderob" aria-labelledby="w-title">
-        <div class="wardrobe__panel reveal">
-          <p class="eyebrow">Garderob</p>
-          <h2 id="w-title">Shafaqni <span class="grad">o‘zingizcha</span> kiyintiring</h2>
-          <p class="muted">Kiyimni bosing — Shafaq darhol kiyib oladi. Tanlovingiz shu brauzerda eslab qolinadi.</p>
+        <header class="section__head" data-anim>
+          <p class="kicker">Garderob</p>
+          <h2 id="w-title">Shafaqni o‘zingizcha kiyintiring</h2>
+          <p>Kiyimni bosing — Shafaq darhol kiyib oladi. Tanlovingiz shu brauzerda eslab qolinadi.</p>
+        </header>
 
-          <div class="presets" role="group" aria-label="Tayyor to‘plamlar" data-presets></div>
-
-          <div class="tabs" role="tablist" aria-label="Kiyim turlari" data-tabs></div>
-          <div class="outfits" data-outfits></div>
-
-          <div class="palette">
-            <span class="label">Rang</span>
-            <div class="swatches" role="radiogroup" aria-label="Rang" data-swatches></div>
+        <div class="wardrobe__grid">
+          <div class="wardrobe__stage">
+            <div class="halo" aria-hidden="true"></div>
+            <div class="stage-anchor" data-shafaq data-yaw="0.12">
+              <img class="fallback" src="/shafaq.svg" alt="" width="420" height="390" />
+            </div>
+            <div class="stage-actions" role="group" aria-label="Harakatlar">
+              <button class="chip" type="button" data-action="wave"><i data-lucide="hand"></i>Salom</button>
+              <button class="chip" type="button" data-action="jump"><i data-lucide="arrow-up"></i>Sakra</button>
+              <button class="chip" type="button" data-action="spin"><i data-lucide="rotate-cw"></i>Aylan</button>
+              <button class="chip" type="button" data-random><i data-lucide="shuffle"></i>Tasodifiy</button>
+              <button class="chip chip--quiet" type="button" data-clear><i data-lucide="eraser"></i>Yechish</button>
+            </div>
           </div>
 
-          <div class="actions" role="group" aria-label="Harakatlar">
-            <button class="chip" type="button" data-action="wave"><i data-icon="hand" data-size="16"></i> Salom</button>
-            <button class="chip" type="button" data-action="jump"><i data-icon="jump" data-size="16"></i> Sakra</button>
-            <button class="chip" type="button" data-action="spin"><i data-icon="spin" data-size="16"></i> Aylan</button>
-            <button class="chip" type="button" data-random><i data-icon="shuffle" data-size="16"></i> Tasodifiy</button>
-            <button class="chip chip--quiet" type="button" data-clear><i data-icon="reset" data-size="16"></i> Yechish</button>
+          <div class="wardrobe__panel" data-wardrobe>
+            <div class="panel-block">
+              <div class="panel-head"><span class="label">Tayyor obrazlar</span><div class="arrows"><button class="arrow" type="button" data-prev="presets" aria-label="Oldingi"><i data-lucide="chevron-left"></i></button><button class="arrow" type="button" data-next="presets" aria-label="Keyingi"><i data-lucide="chevron-right"></i></button></div></div>
+              <div class="embla" data-embla="presets"><div class="embla__container" data-presets></div></div>
+            </div>
+            <div class="panel-block">
+              <div class="panel-head"><div class="tabs" role="tablist" aria-label="Kiyim turlari" data-tabs></div><div class="arrows"><button class="arrow" type="button" data-prev="outfits" aria-label="Oldingi"><i data-lucide="chevron-left"></i></button><button class="arrow" type="button" data-next="outfits" aria-label="Keyingi"><i data-lucide="chevron-right"></i></button></div></div>
+              <div class="embla" data-embla="outfits"><div class="embla__container" data-outfits id="outfits-grid" role="tabpanel"></div></div>
+            </div>
+            <div class="panel-block panel-block--row">
+              <span class="label">Rang</span>
+              <div class="swatches" role="radiogroup" aria-label="Rang" data-swatches></div>
+            </div>
           </div>
-        </div>
-        <div class="wardrobe__stage" data-shafaq data-yaw="0.18">
-          <img class="fallback" src="/shafaq.svg" alt="" width="420" height="390" />
-          <div class="podium" aria-hidden="true"></div>
         </div>
       </section>
 
-      <!-- ============================== QANDAY ISHLAYDI -->
-      <section class="section how" id="qanday" aria-labelledby="h-title">
-        <div class="how__stage" data-shafaq data-yaw="0.3"></div>
-        <div class="how__copy">
-          <header class="section__head section__head--left reveal">
-            <p class="eyebrow">Qanday ishlaydi</p>
-            <h2 id="h-title">Eshitadi. O‘ylaydi. <span class="grad">Bajaradi.</span></h2>
-          </header>
-          <ol class="steps">
-            <li class="step reveal">
-              <span class="step__n">01</span>
-              <div><h3><i data-icon="ear" data-size="18"></i> Eshitadi</h3><p>Ovozli yoki yozma — qanday qulay bo‘lsa. Telegram’dan ham yozishingiz mumkin.</p></div>
-            </li>
-            <li class="step reveal">
-              <span class="step__n">02</span>
-              <div><h3><i data-icon="brain" data-size="18"></i> O‘ylaydi</h3><p>Xotirasidagi kontekstni eslaydi, o‘z fikrini aytadi va eng to‘g‘ri yo‘lni tanlaydi.</p></div>
-            </li>
-            <li class="step reveal">
-              <span class="step__n">03</span>
-              <div><h3><i data-icon="zap" data-size="18"></i> Bajaradi</h3><p>Eslatma qo‘yadi, xabar yuboradi, video yasaydi — muhim ishlarda avval ruxsat so‘rab.</p></div>
-            </li>
-          </ol>
+      <!-- ============================== VIDEO -->
+      <section class="section video" id="video" aria-labelledby="v-title">
+        <header class="section__head" data-anim>
+          <p class="kicker">Video</p>
+          <h2 id="v-title">Shafaq harakatda</h2>
+          <p>Yangi yil, streetwear, milliy, DJ, kelajak — Shafaq bir zumda obraz almashtiradi. Video shu saytdagi 3D sahnadan yozib olingan.</p>
+        </header>
+        <div class="video__frame" data-anim>
+          <video data-video muted loop playsinline preload="none" poster="/video/showreel.jpg" aria-label="Shafaq showreel">
+            <source src="/video/showreel.webm" type="video/webm" />
+            <source src="/video/showreel.mp4" type="video/mp4" />
+          </video>
+          <button class="video__play" type="button" data-video-toggle aria-label="Videoni ijro etish"><i data-lucide="play"></i></button>
         </div>
       </section>
 
       <!-- ============================== KOLLEKSIYA -->
-      <section class="section gallery" id="kolleksiya" aria-labelledby="g-title">
-        <header class="section__head reveal">
-          <p class="eyebrow">Kolleksiya</p>
-          <h2 id="g-title">Shafaqning <span class="grad">mavsumiy obrazlari</span></h2>
-          <p>Har bir obraz shu saytdagi 3D modeldan olingan. Bosing — Shafaq o‘sha kiyimni kiyadi.</p>
+      <section class="section" id="kolleksiya" aria-labelledby="g-title">
+        <header class="section__head section__head--split" data-anim>
+          <div>
+            <p class="kicker">Kolleksiya</p>
+            <h2 id="g-title">Mavsumiy obrazlar</h2>
+            <p class="muted">Gemini’da yasalgan suratlar va 3D renderlar. Bosing — Shafaq o‘sha obrazni kiyadi.</p>
+          </div>
+          <div class="arrows"><button class="arrow" type="button" data-prev="gallery" aria-label="Oldingi"><i data-lucide="chevron-left"></i></button><button class="arrow" type="button" data-next="gallery" aria-label="Keyingi"><i data-lucide="chevron-right"></i></button></div>
         </header>
-        <div class="posters" data-posters></div>
+        <div class="embla embla--gallery" data-embla="gallery"><div class="embla__container" data-posters></div></div>
       </section>
 
-      <!-- ============================== CTA -->
-      <section class="section final reveal">
-        <div class="final__card">
-          <h2>Tez orada: <span class="grad">ilhomlandim.app</span></h2>
-          <p>Shafaq hozir yopiq beta rejimida ishlamoqda. Sayt domeni ulanishi bilan ochiq sinov boshlanadi.</p>
-          <div class="cta">
-            <a class="btn btn--primary" href="#garderob"><i data-icon="sparkles" data-size="18"></i> Shafaq bilan o‘ynash</a>
-            <a class="btn btn--ghost" href="/data-deletion.html"><i data-icon="trash" data-size="18"></i> Ma’lumotlarni o‘chirish</a>
+      <!-- ============================== QANDAY ISHLAYDI -->
+      <section class="section how" id="qanday" aria-labelledby="h-title">
+        <header class="section__head" data-anim>
+          <p class="kicker">Qanday ishlaydi</p>
+          <h2 id="h-title">Eshitadi. O‘ylaydi. Bajaradi.</h2>
+        </header>
+        <ol class="steps">
+          <li class="step" data-anim><span class="step__icon"><i data-lucide="ear"></i></span><span class="step__n">01</span><h3>Eshitadi</h3><p>Ovozli yoki yozma — qanday qulay bo‘lsa. Telegram’dan ham yozishingiz mumkin.</p></li>
+          <li class="step" data-anim><span class="step__icon"><i data-lucide="brain-circuit"></i></span><span class="step__n">02</span><h3>O‘ylaydi</h3><p>Xotirasidagi kontekstni eslaydi, o‘z fikrini aytadi va eng to‘g‘ri yo‘lni tanlaydi.</p></li>
+          <li class="step" data-anim><span class="step__icon"><i data-lucide="zap"></i></span><span class="step__n">03</span><h3>Bajaradi</h3><p>Eslatma qo‘yadi, xabar yuboradi, video yasaydi — muhim ishlarda avval ruxsat so‘rab.</p></li>
+        </ol>
+      </section>
+
+      <!-- ============================== ANIME TEASER + CTA -->
+      <section class="section">
+        <div class="teaser" data-anim>
+          <div>
+            <p class="pill pill--soon"><i data-lucide="hourglass"></i> Tez kunda</p>
+            <h2>Anime 3D avatar</h2>
+            <p>Yigit yoki qiz obrazini tanlaysiz. U sizni kamera orqali ko‘radi, kayfiyatingizni sezadi va butun tanasi bilan harakat qiladi.</p>
+            <a class="btn btn--primary" href="/anime.html">Batafsil <i data-lucide="arrow-right"></i></a>
           </div>
+          <div class="teaser__art" aria-hidden="true"><i data-lucide="scan-face"></i></div>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="footer__brand">
-        <img src="/favicon.svg" width="26" height="26" alt="" />
-        <span>Ilhomlandim<b>.ai</b></span>
+      <div class="footer__inner">
+        <a class="brand" href="/"><span class="brand__mark"><i data-lucide="sparkles"></i></span><span class="brand__word">Ilhomlandim<b>.ai</b></span></a>
+        <nav aria-label="Huquqiy">
+          <a href="/privacy.html">Maxfiylik siyosati</a>
+          <a href="/data-deletion.html">Ma’lumotlarni o‘chirish</a>
+          <a href="/anime.html">Anime 3D</a>
+        </nav>
+        <p class="muted">© <span data-year>2026</span> Ilhomlandim.ai · Toshkent</p>
       </div>
-      <nav aria-label="Huquqiy">
-        <a href="/privacy.html">Maxfiylik siyosati</a>
-        <a href="/data-deletion.html">Ma’lumotlarni o‘chirish</a>
-      </nav>
-      <p class="muted">© <span data-year>2026</span> Ilhomlandim.ai · Toshkent</p>
     </footer>
   </body>
 </html>

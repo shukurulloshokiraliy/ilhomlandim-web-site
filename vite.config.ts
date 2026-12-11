@@ -14,6 +14,7 @@ export default defineConfig({
         main: resolve(root, 'index.html'),
         privacy: resolve(root, 'privacy.html'),
         deletion: resolve(root, 'data-deletion.html'),
+        anime: resolve(root, 'anime.html'),
       },
     },
   },

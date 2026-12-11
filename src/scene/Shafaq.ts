@@ -79,8 +79,11 @@ export class Shafaq {
   private readonly antenna = new Group();
   private readonly armL = new Group();
   private readonly armR = new Group();
-  private readonly slots: Record<Slot, Group> = { head: new Group(), face: new Group(), neck: new Group() };
-  private readonly worn: Record<Slot, Worn | null> = { head: null, face: null, neck: null };
+  private readonly slots: Record<Slot, Group> = { head: new Group(), face: new Group(), neck: new Group(), feet: new Group(), back: new Group() };
+  private readonly worn: Record<Slot, Worn | null> = { head: null, face: null, neck: null, feet: null, back: null };
+  private readonly feet: Mesh[] = [];
+  private capTarget = 0;
+  private cap = 0;
   private readonly leaving: Worn[] = [];
   /** Har bir kiyim bir marta quriladi va qayta ishlatiladi (shader/geometriya qayta yaratilmaydi). */
   private readonly wardrobe = new Map<OutfitId, Object3D>();
@@ -125,14 +128,14 @@ export class Shafaq {
 
     // --- mo'yna tana
     const faceDir = new Vector3(0, 0.05, 1);
-    const bodyMat = createFurMaterial({ shells: opts.shells, furLength: 0.26, density: 40, lump: 0.045, faceDir });
+    const bodyMat = createFurMaterial({ shells: opts.shells, furLength: 0.23, density: 40, lump: 0.04, faceDir });
     const body = createFurMesh(new SphereGeometry(1, 96, 64), opts.shells, bodyMat);
     body.scale.set(1, 0.94, 0.96);
     this.content.add(body);
     this.furMats.push(bodyMat);
 
     // --- qo'llar (mo'ynali sharchalar)
-    const limbMat = createFurMaterial({ shells: opts.shells, furLength: 0.12, density: 22, lump: 0.02 });
+    const limbMat = createFurMaterial({ shells: opts.shells, furLength: 0.1, density: 34, lump: 0.02 });
     this.furMats.push(limbMat);
     const armGeo = new SphereGeometry(0.25, 40, 28);
     for (const [arm, s] of [
@@ -156,6 +159,7 @@ export class Shafaq {
       f.scale.set(1, 0.55, 1.3);
       f.position.set(s * 0.38, -1.04, 0.24);
       this.content.add(f);
+      this.feet.push(f);
     }
 
     // --- yuz
@@ -344,6 +348,10 @@ export class Shafaq {
     }
     const head = this.worn.head ? OUTFIT_BY_ID.get(this.worn.head.id) : undefined;
     this.antenna.visible = !head?.hidesAntenna;
+    // bosh kiyim bo'lsa, tepadagi mo'ynani qisqartiramiz — kiyim "o'tirib" turadi
+    this.capTarget = head?.hidesAntenna ? (head.id === 'crown' ? 0.55 : 1) : 0;
+    const shoes = !!this.worn.feet;
+    for (const f of this.feet) f.visible = !shoes;
   }
 
   private outfit(id: OutfitId): Object3D {
@@ -421,7 +429,9 @@ export class Shafaq {
   update(dt: number, wind: number): void {
     this.time += dt;
     const t = this.time;
+    this.cap = damp(this.cap, this.capTarget, 6, dt);
     for (const m of this.furMats) {
+      m.uniforms.uCapAmt.value = this.cap;
       m.uniforms.uTime.value = t;
       m.uniforms.uForce.value.set(0, -0.06 + wind, 0);
     }
@@ -515,6 +525,7 @@ export class Shafaq {
     // kiyimlar animatsiyasi
     for (const w of Object.values(this.worn)) {
       if (!w) continue;
+      (w.obj.userData.tick as ((t: number) => void) | undefined)?.(t);
       const p = clamp((t - w.born) / 0.6, 0, 1);
       const s = p >= 1 ? 1 : Math.max(0.001, easeOutBack(p));
       const base = w.obj.userData.baseScale as Vector3;

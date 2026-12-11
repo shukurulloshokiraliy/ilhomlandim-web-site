@@ -16,7 +16,7 @@ export const PALETTES: Readonly<Record<PaletteId, Palette>> = {
   musaffo: {
     id: 'musaffo',
     name: 'Musaffo',
-    fur: ['#FFF6FB', '#F7B3CF', '#86BDFF'],
+    fur: ['#FFE3EE', '#F5A9C8', '#8CC2FF'],
     rim: '#CFE6FF',
     feet: '#3A8DDE',
     antenna: '#F0627A',

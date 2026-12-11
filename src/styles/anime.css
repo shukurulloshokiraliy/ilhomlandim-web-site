@@ -1,0 +1,153 @@
+.anime {
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
+  padding-block: 56px 96px;
+  display: grid;
+  gap: 72px;
+}
+.anime__hero {
+  max-width: 760px;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.anime__hero h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.05;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pick {
+  display: grid;
+  gap: 16px;
+}
+.pick__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.hero-card {
+  display: grid;
+  padding: 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-s);
+  transition: transform 0.4s var(--spring), border-color 0.2s, box-shadow 0.3s;
+}
+.hero-card:hover {
+  transform: translateY(-4px);
+}
+.hero-card[aria-checked='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-s);
+}
+.hero-card__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+}
+.hero-card__art--boy {
+  background: radial-gradient(120% 90% at 30% 20%, #d6e8fb, #b9d4f3 45%, #e9e3f7);
+}
+.hero-card__art--girl {
+  background: radial-gradient(120% 90% at 70% 20%, #fde1ea, #f6c6d6 45%, #f3e6f7);
+}
+[data-theme='dark'] .hero-card__art--boy {
+  background: radial-gradient(120% 90% at 30% 20%, #26344a, #1b2333 60%);
+}
+[data-theme='dark'] .hero-card__art--girl {
+  background: radial-gradient(120% 90% at 70% 20%, #43283a, #2a1d28 60%);
+}
+.hero-card__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0;
+  transition: opacity 0.6s, transform 0.8s var(--ease);
+}
+.hero-card__art.has-img img {
+  opacity: 1;
+}
+.hero-card:hover .hero-card__art img {
+  transform: scale(1.04);
+}
+.hero-card__art svg.lucide {
+  width: 72px;
+  height: 72px;
+  stroke-width: 1.25;
+  color: rgb(28 25 23 / 0.35);
+}
+[data-theme='dark'] .hero-card__art svg.lucide {
+  color: rgb(255 255 255 / 0.3);
+}
+.hero-card__body {
+  display: grid;
+  gap: 2px;
+  padding: 16px 20px 20px;
+}
+.hero-card__body b {
+  font-size: 19px;
+}
+.hero-card__body small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.pick__note {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.feat {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.roadmap {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.roadmap h2 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+.roadmap .steps {
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.step.is-done .step__n {
+  color: var(--accent);
+}
+.will-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease) var(--d, 0ms), transform 0.7s var(--ease) var(--d, 0ms);
+}
+.will-in.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 900px) {
+  .feat,
+  .roadmap .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .pick__grid,
+  .feat,
+  .roadmap .steps {
+    grid-template-columns: 1fr;
+  }
+}
