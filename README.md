@@ -9,7 +9,8 @@ Shafaq 3D maskoti, garderob (kiyimlar), dark/light rejim, maxfiylik siyosati va 
 Node.js 20+ kerak.
 
 ```bash
-cd web
+git clone https://github.com/shukurulloshokiraliy/ilhomlandim-web-site.git
+cd ilhomlandim-web-site
 npm install
 npm run dev        # http://localhost:5173 — ishlab chiqish rejimi
 ```
@@ -26,7 +27,7 @@ npm run preview    # http://localhost:4173
 ## Tuzilishi
 
 ```
-web/
+ilhomlandim-web-site/
 ├─ index.html             bosh sahifa (hero, imkoniyatlar, garderob, qanday ishlaydi, kolleksiya)
 ├─ privacy.html           maxfiylik siyosati (uz + en) — Meta App Review uchun
 ├─ data-deletion.html     ma'lumotlarni o'chirish yo'riqnomasi + so'rov shakli (uz + en)
